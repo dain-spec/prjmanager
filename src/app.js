@@ -185,8 +185,12 @@
     /* 비고와 마찬가지로 이 폭은 목표값이 아니라 하한이다. growToFill() 이 남는
        공간을 준다. 하한이 남는 공간보다 크면 표가 컨테이너를 넘어 가로 스크롤이
        생기므로, 남는 폭(1352px 컨테이너에서 262px)보다 낮게 잡는다. */
+    /* 한 줄로 자른다. 요청마다 글 길이가 달라 줄바꿈을 허용하면 행 높이가
+       들쭉날쭉해지고, 목록을 훑어 내릴 때 눈이 걸린다. 잘린 뒤는 마우스를
+       올리면 뜨고, 자세한 건 옆의 쪽지 링크가 맡는다. */
     { key: "content", header: "요청내용", width: "240px", type: "note", required: true,
-      sortable: true, grow: true, placeholder: "요청내용 (Shift+Enter 로 줄 추가)",
+      sortable: true, grow: true, oneLine: true,
+      placeholder: "요청내용 (Shift+Enter 로 줄 추가)",
       // 한 요청을 여러 번에 나눠 끝낼 때 쓰는 하위 항목이 이 칸에 붙는다.
       items: true },
     { key: "message", header: "쪽지", width: "52px", type: "link", align: "center",
@@ -1700,9 +1704,12 @@
         return linkCell(value, base);
       case "owners":
         return cell(ownerLabel(value), value?.length ? base : muted(base), value?.join(", "));
-      case "note":
-        // 비고·요청내용은 줄바꿈되어 전체가 보이므로 title(툴팁)을 달지 않는다.
-        return cell(value || "", `${base} cell--note`.trim());
+      case "note": {
+        /* 줄바꿈되어 전체가 보이는 칸에는 툴팁을 달지 않는다 — 같은 글이 두 번
+           뜬다. 한 줄로 자르는 칸에만 잘린 뒤를 볼 길을 둔다. */
+        const line = col.oneLine ? " cell--note-line" : "";
+        return cell(value || "", `${base} cell--note${line}`.trim(), col.oneLine ? value : "");
+      }
       case "date":
         return value ? cell(value, base) : cell("—", muted(base));
       case "select": {

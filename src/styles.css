@@ -872,6 +872,16 @@ body[data-reordering] {
   padding-block: var(--padding-1);
 }
 
+/* 한 줄로 자르는 비고 계열 칸(요청내용). 위 .cell--note 가 풀어 둔 줄바꿈을
+   되돌려 td 기본값으로 가져온다 — 선택자가 한 단계 더 깊어 뒤에 서지 않아도
+   이기지만, 읽는 순서를 위해 바로 아래 둔다. */
+.table tbody .cell--note-line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-block: 0;
+}
+
 /* .table thead th (우선순위 0-1-2) 가 .cell--center (0-1-0) 를 이기므로
    헤더용 선택자를 함께 지정해야 한다. */
 .cell--center,
