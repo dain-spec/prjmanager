@@ -2504,6 +2504,55 @@
     toast(`${list.length}건을 CSV 로 내보냈습니다.`);
   }
 
+  // ── 진입 공지 ──────────────────────────────────────────
+
+  /* 공지를 바꿀 때는 id 도 같이 바꾼다 — 그래야 어제 닫아 둔 사람에게도
+     새 공지가 뜬다. 날짜는 '오늘 하루 보지 않기' 를 누른 날이다. */
+  const NOTICE_ID = "2026-eval-goal";
+  const NOTICE_KEY = "wehago-prj-manager/notice";
+
+  function noticeSkipped() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(NOTICE_KEY) ?? "null");
+      return saved?.id === NOTICE_ID && saved?.date === today();
+    } catch {
+      return false;
+    }
+  }
+
+  function closeNotice() {
+    const box = $("notice");
+    if (!box || box.hidden) return;
+    if ($("notice-skip")?.checked) {
+      try {
+        localStorage.setItem(NOTICE_KEY, JSON.stringify({ id: NOTICE_ID, date: today() }));
+      } catch {
+        /* 저장을 못 해도 이번 방문에는 닫힌다. */
+      }
+    }
+    box.hidden = true;
+  }
+
+  function openNotice() {
+    const box = $("notice");
+    if (!box || noticeSkipped()) return;
+    box.hidden = false;
+    $("notice-close")?.focus();
+  }
+
+  $("notice-close")?.addEventListener("click", closeNotice);
+
+  /* 바깥을 눌러도 닫는다. 상자 안을 눌렀을 때는 두지 않는다. */
+  $("notice")?.addEventListener("click", (event) => {
+    if (event.target === $("notice")) closeNotice();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeNotice();
+  });
+
+  openNotice();
+
   // ── 토스트 ──────────────────────────────────────────────
 
   let toastTimer;

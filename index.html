@@ -7,7 +7,7 @@
 <meta name="description" content="서비스별 Figma·XD 파일 현황과 부서 업무 요청 진행 현황을 한 화면에서 관리하는 팀 내부용 사이트" />
 <link rel="icon" type="image/svg+xml" href="src/favicon.svg?v=f18387f6" />
 <link rel="stylesheet" href="src/tokens.css?v=cc6bd91d" />
-<link rel="stylesheet" href="src/styles.css?v=3da6a57d" />
+<link rel="stylesheet" href="src/styles.css?v=a1f446ed" />
 </head>
 <body>
 <a class="skip-link" href="#content">본문으로 건너뛰기</a>
@@ -268,8 +268,39 @@
   </p>
 </div>
 
+<!-- 사이트에 들어오면 한 번 뜨는 공지. 업무 요청과 달리 표에 들어갈 성질이 아닌,
+     기한이 있는 전사 안내를 놓치지 않게 앞에 세운다. 닫으면 그날은 다시 뜨지 않는다. -->
+<div class="notice" id="notice" role="dialog" aria-modal="true" aria-labelledby="notice-title" hidden>
+  <div class="notice__box">
+    <p class="notice__tag">전사 공지 · 남동실 팀장 12/14</p>
+    <h2 class="notice__title" id="notice-title">2026년 성과평가 목표 등록</h2>
+
+    <!-- 기한이 이 공지의 전부다. 본문보다 먼저, 크게 읽히는 자리에 둔다. -->
+    <p class="notice__due"><strong>12월 23일(수)</strong>까지 부서·개인 목표를 등록해야 합니다.</p>
+
+    <ul class="notice__list">
+      <li>올해는 연말 1회 <strong>사후보고식 평가</strong> — 목표 등록 → 실적 등록 → 종합평가 → 피드백 순</li>
+      <li>개인목표는 전 직원, <strong>부서목표는 직책자</strong>(Unit장·팀장·부서장)</li>
+      <li>인사부서가 KPI 항목을 미리 등록해 뒀습니다 — 본인 업무에 맞게 고르고 고치면 됩니다</li>
+      <li>제출하면 자동 승인됩니다 (취소·반려 가능)</li>
+      <li>평가 기준일은 <strong>12월 1일 조직도</strong>, 실적 등록 기간은 12월 말 별도 공지</li>
+    </ul>
+
+    <div class="notice__actions">
+      <label class="notice__skip">
+        <input type="checkbox" id="notice-skip"> 오늘 하루 보지 않기
+      </label>
+      <span class="notice__spacer"></span>
+      <a class="btn btn--secondary btn--small" id="notice-link"
+         href="https://gwa.douzone.com/#/popup?callComp=UAAP017&amp;type=message&amp;msgId=8f7jc6IB-NKICpGhOzkS&amp;title=64Ko64+Z7IukIO2MgOyepS/rtoDsnqUgMjAyNi4xMi4xNCAxODozMA==&amp;ShareType=Y&amp;secuYn=N"
+         target="_blank" rel="noopener">쪽지 원문</a>
+      <button type="button" class="btn btn--primary btn--small" id="notice-close">확인</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="src/app.js?v=e2246667"></script>
+<script src="src/app.js?v=b08be87f"></script>
 </body>
 </html>

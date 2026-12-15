@@ -1598,3 +1598,85 @@ tr:hover .chip-remove { display: inline-flex; }
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: 0ms !important; }
 }
+
+/* ── 진입 공지 ──────────────────────────────────────────
+   표 위에 덮는 전사 안내. 기한이 걸린 공지만 여기 올린다 — 자주 뜨면
+   표로 가는 길을 막는 벽이 될 뿐이라, 하루 한 번으로 묶어 둔다. */
+.notice {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-8);
+  background: #00000052;
+}
+
+.notice__box {
+  width: 420px;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: var(--padding-8);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface-basic);
+  box-shadow: var(--shadow-level3);
+}
+
+/* 누가 언제 보낸 공지인지 — 출처 없는 팝업은 닫고 잊게 된다. */
+.notice__tag {
+  margin: 0;
+  font-size: var(--font-body5);
+  color: var(--color-text-subtle);
+}
+
+.notice__title {
+  margin: var(--gap-2) 0 0;
+  font-size: var(--font-heading7);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-basic);
+}
+
+/* 이 공지에서 행동을 부르는 건 날짜 하나뿐이라 본문에서 떼어 앞에 세운다. */
+.notice__due {
+  margin: var(--gap-5) 0 0;
+  padding: var(--padding-5) var(--padding-6);
+  border-radius: var(--radius-small);
+  background: var(--color-surface-subtler);
+  font-size: var(--font-body3);
+  color: var(--color-text-basic);
+}
+
+.notice__list {
+  margin: var(--gap-6) 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-3);
+  font-size: var(--font-body4);
+  line-height: 1.6;
+  color: var(--color-text-subtle);
+}
+
+.notice__list strong { color: var(--color-text-basic); }
+
+.notice__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-4);
+  margin-top: var(--gap-7);
+}
+
+.notice__spacer { flex: 1; }
+
+.notice__skip {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-3);
+  font-size: var(--font-body5);
+  color: var(--color-text-subtle);
+  cursor: pointer;
+}
+
+/* 링크지만 나란한 버튼들과 같은 줄에 서므로 .btn 의 글줄 높이를 맞춰 준다. */
+.notice__actions .btn { text-decoration: none; }
