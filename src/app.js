@@ -2508,7 +2508,7 @@
 
   /* 공지를 바꿀 때는 id 도 같이 바꾼다 — 그래야 어제 닫아 둔 사람에게도
      새 공지가 뜬다. 날짜는 '오늘 하루 보지 않기' 를 누른 날이다. */
-  const NOTICE_ID = "2026-eval-goal";
+  const NOTICE_ID = "2026-eval-result";
   const NOTICE_KEY = "wehago-prj-manager/notice";
 
   function noticeSkipped() {
